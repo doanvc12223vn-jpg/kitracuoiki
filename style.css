@@ -1,0 +1,260 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Thêm box-sizing để padding không làm vỡ layout */
+}
+
+/* BODY - Thêm hiệu ứng nền mờ */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif; /* Cập nhật font chữ hiện đại hơn */
+  color: #333;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Lớp ảnh nền mờ (Thay link ảnh nền bạn thích vào url, ví dụ ảnh sân bóng rổ) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('vhu.jpg') no-repeat center center / cover;
+  filter: blur(12px); /* Độ mờ của hình nền */
+  z-index: -2;
+}
+
+/* Lớp phủ màu sáng/tối để chữ dễ đọc hơn */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.4); /* Đổi thành rgba(0,0,0,0.5) nếu muốn nền tối */
+  z-index: -1;
+}
+
+/* HEADER */
+.fb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Giúp các thành phần giãn đều */
+  gap: 12px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  z-index: 1000;
+}
+
+/* SEARCH */
+.search {
+  padding: 8px 25px;
+  border-radius: 20px;
+  border: none;
+  background: #f0f2f5; /* Sửa lỗi typo mã màu */
+  outline: none;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.search:focus {
+  background: #e4e6eb;
+  box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+}
+
+/* APP */
+.app {
+  max-width: 480px;      /* Tăng nhẹ chiều rộng cho đẹp */
+  margin: auto;          
+  padding-top: 70px;     /* Chừa chỗ cho header */
+  padding-bottom: 20px;
+}
+
+/* CARD - Hiệu ứng thẻ kính mờ nổi bật */
+.card {
+  background: rgba(255, 255, 255, 0.85); /* Nền trắng trong suốt */
+  backdrop-filter: blur(15px); /* Làm mờ phần nền phía sau thẻ */
+  border: 1px solid rgba(255, 255, 255, 0.5); /* Viền mỏng tạo cảm giác 3D */
+  border-radius: 16px; /* Bo góc mềm hơn */
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1); /* Đổ bóng to và mềm hơn */
+}
+
+/* TITLE */
+.tieude {
+  color: #1876f2;
+  padding: 6px 14px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  display: inline-block;   
+  flex-shrink: 0;          
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* BUTTON CHUNG */
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  background: #1876f2;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease; /* Thêm hiệu ứng mượt mà */
+}
+
+button:hover {
+  transform: translateY(-2px); /* Nút nảy lên nhẹ khi di chuột */
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.3);
+}
+
+button:active {
+  transform: scale(0.97); /* Nút lún xuống khi click */
+}
+
+/* SEARCH BOX */
+.search-box {
+  position: relative;
+  flex: 1;
+}
+
+/* SEARCH RESULT */
+.search-result {
+  position: absolute;
+  top: 45px;             
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  overflow: hidden;
+  display: none;
+  z-index: 200;
+}
+
+/* SEARCH ITEM */
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-outline {
+  padding: 6px 12px;
+  border-radius: 50px;
+  background: #17213a;
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-outline:hover {
+  background: #d8dadf;
+}
+.search-item:hover {
+  background: #f0f2f5;
+}
+
+.search-item img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* COVER */
+.cover {
+  position: relative;
+  height: 200px; /* Tăng chiều cao cover một chút */
+  overflow: hidden;
+  border-radius: 12px 12px 0 0; /* Chỉ bo góc trên */
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* AVATAR */
+.avatar-wrapper {
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9); /* Viền avatar trong suốt nhẹ */
+  padding: 5px;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Thêm bóng đổ cho avatar nổi bật */
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+/* NAME */
+.profile-name {
+  text-align: center;
+  margin-top: 60px;
+  padding: 0 10px;
+}
+
+.profile-name h2 {
+  margin-bottom: 6px;
+  font-size: 22px;
+  color: #1a1a1a;
+}
+
+.profile-name p {
+  color: #65676b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ACTIONS */
+.profile-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.05); /* Đường kẻ mờ ngăn cách */
+}
+
+.btn-primary {
+  flex: 1;
+  background: #1877f2;
+  color: white;
+}
+
+.btn-outline {
+  flex: 1;
+  background: #e4e6eb;
+  color: #050505;
+}
+
+.btn-outline:hover {
+  background: #d8dadf;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .app {
+    max-width: 100%;
+    padding: 70px 15px 15px;
+  }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basketball VHU</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="fb-header">
+        <div class="tieude">Basketball VHU</div>
+
+      <div class="search-box">
+        <input 
+          class="search" 
+          id="searchInput"
+          type="text"   
+          placeholder="Tìm kiếm trên Basketball VHU" 
+        />
+        <div id="searchResult" class="search-result"></div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <div class="layout">
+      <aside class="left">Menu</aside>
+      <main class="center">
+        <p>Xin chào 👋</p>
+        <button>Đăng nhập</button>
+        
+      </main>
+      <aside class="right">Gợi ý</aside>
+    </div>
+
+  </div>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const users = [
+    { name: "Nguyễn Lưu Quốc Đoàn", avatar: "nguyenvana.html" },
+    { name: "Đỗ Tường Vy", avatar: "dth.jpg" },
+    { name: "Lê Phúc An", avatar: "https://i.pravatar.cc/150?img=3" }
+  ];
+
+  const input = document.getElementById("searchInput");
+  const resultBox = document.getElementById("searchResult");
+
+  if (!input || !resultBox) return;
+
+  input.addEventListener("input", () => {
+    const value = input.value.trim().toLowerCase();
+    resultBox.innerHTML = "";
+
+    if (value === "") {
+      resultBox.style.display = "none";
+      return;
+    }
+
+    const filtered = users.filter(user =>
+      user.name.toLowerCase().includes(value)
+    );
+
+    if (filtered.length === 0) {
+      resultBox.style.display = "none";
+      return;
+    }
+
+    filtered.forEach(user => {
+      const div = document.createElement("div");
+      div.className = "search-item";
+      div.innerHTML = `
+        <img src="${user.avatar}" alt="${user.name}">
+        <span>${user.name}</span>
+      `;
+
+      // (tuỳ chọn) click vào người
+      div.addEventListener("click", () => {
+  if (user.name === "Nguyễn Lưu Quốc Đoàn") {
+    window.location.href = "nguyenvana.html";
+  }
+});
+div.addEventListener("click", () => {
+  if (user.name === "Đỗ Tường Vy") {
+    window.location.href = "dotuongvy.html";
+  }
+});
+div.addEventListener("click", () => {
+  if (user.name === "Trần Cát Tường") {
+    window.location.href = "tuong.html";
+  }
+});
+div.addEventListener("click", () => {
+  if (user.name === "Lê Phúc An") {
+    window.location.href = "pan.html";
+  }
+});
+function goHome() {
+    window.location.href = "index.html";
+}
+      resultBox.appendChild(div);
+    });
+
+    resultBox.style.display = "block";
+  });
+
+});
+</script>
+
